@@ -51,17 +51,22 @@ final class RecordFormPanel extends JPanel {
         JButton add = Theme.button("Add", true);
         add.setToolTipText("Add a new record with this key and the filled-in fields");
         add.addActionListener(e -> withKey(key -> withValues(v -> frame.addRecord(key, v))));
+        Shortcuts.bind(add, Shortcuts.ADD_RECORD);
         JButton get = Theme.button("Get");
         get.setToolTipText("Read the record with this key");
         get.addActionListener(e -> withKey(frame::getRecord));
+        Shortcuts.bind(get, Shortcuts.GET_RECORD);
         JButton update = Theme.button("Update");
         update.setToolTipText("Update only the filled-in fields of the record with this key");
         update.addActionListener(e -> withKey(key -> withValues(v -> frame.updateRecord(key, v))));
+        Shortcuts.bind(update, Shortcuts.UPDATE_RECORD);
         JButton delete = Theme.button("Delete");
         delete.setToolTipText("Delete the record with this key");
         delete.addActionListener(e -> withKey(this::confirmDelete));
+        Shortcuts.bind(delete, Shortcuts.DELETE_RECORD);
         JButton clear = Theme.button("Clear form");
         clear.addActionListener(e -> clear());
+        Shortcuts.bind(clear, Shortcuts.CLEAR_FORM);
 
         JPanel grid = new JPanel(new GridLayout(2, 2, 8, 8));
         grid.setOpaque(false);
@@ -130,11 +135,13 @@ final class RecordFormPanel extends JPanel {
             c.gridy++;
             JButton addExtra = Theme.button("+ Extra field");
             addExtra.addActionListener(e -> addExtraRow("", "", FieldTypes.STRING));
+            Shortcuts.bind(addExtra, Shortcuts.ADD_EXTRA);
             c.fill = GridBagConstraints.NONE;
             body.add(addExtra, c);
         }
         body.revalidate();
         body.repaint();
+        Theme.installFocusRings(body);
     }
 
     /** Fills the form with a record; fields that are not in the schema go to extra rows. */
@@ -314,6 +321,7 @@ final class RecordFormPanel extends JPanel {
             value.setToolTipText("Value");
             type.setSelectedItem(fieldType);
             JButton remove = Theme.button("✕");
+            Shortcuts.bindFocused(remove, "DELETE", "Delete", "Remove extra field");
             remove.addActionListener(e -> {
                 extraRows.remove(this);
                 extraPanel.remove(this);
@@ -330,6 +338,7 @@ final class RecordFormPanel extends JPanel {
             add(type, c);
             c.insets = new Insets(0, 0, 6, 0);
             add(remove, c);
+            Theme.installFocusRings(this);
         }
     }
 }

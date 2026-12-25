@@ -39,7 +39,9 @@ final class QueryPanel extends JPanel {
         conditionsPanel.setLayout(new BoxLayout(conditionsPanel, BoxLayout.Y_AXIS));
         conditionsPanel.setOpaque(false);
         addCondition.addActionListener(e -> addCondition(null));
+        Shortcuts.bind(addCondition, Shortcuts.ADD_CONDITION);
         run.addActionListener(e -> runQuery());
+        Shortcuts.bind(run, Shortcuts.RUN_QUERY);
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         buttons.setOpaque(false);
@@ -158,6 +160,7 @@ final class QueryPanel extends JPanel {
             value.addActionListener(e -> runQuery());
             to.addActionListener(e -> runQuery());
             JButton remove = Theme.button("✕");
+            Shortcuts.bindFocused(remove, "DELETE", "Delete", "Remove condition");
             remove.addActionListener(e -> {
                 conditions.remove(this);
                 conditionsPanel.remove(this);
@@ -178,6 +181,7 @@ final class QueryPanel extends JPanel {
             operator.setSelectedItem(Operator.EQUALS);
             onFieldChanged();
             onOperatorChanged();
+            Theme.installFocusRings(this);
         }
 
         private void onFieldChanged() {

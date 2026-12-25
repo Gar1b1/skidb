@@ -42,8 +42,10 @@ final class CollectionsPanel extends JPanel {
 
         JButton create = Theme.button("+ New", true);
         create.addActionListener(e -> createCollection());
+        Shortcuts.bind(create, Shortcuts.NEW_COLLECTION);
         delete.setEnabled(false);
         delete.addActionListener(e -> deleteCollection());
+        Shortcuts.bind(delete, Shortcuts.DELETE_COLLECTION);
 
         JPanel buttons = new JPanel(new GridLayout(1, 2, 8, 0));
         buttons.setOpaque(false);
