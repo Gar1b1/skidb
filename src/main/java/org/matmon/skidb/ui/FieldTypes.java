@@ -1,4 +1,4 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
 /** The field types supported in stage B, and conversion of typed text into their Java values. */
 final class FieldTypes {
