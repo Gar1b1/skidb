@@ -47,10 +47,15 @@ final class CreateCollectionDialog extends JDialog {
 
         JButton addField = Theme.button("+ Add field");
         addField.addActionListener(e -> addRow("", FieldTypes.STRING));
+        Shortcuts.bind(addField, Shortcuts.ADD_FIELD);
         JButton cancel = Theme.button("Cancel");
+        cancel.setToolTipText("Cancel and close (Esc)");
         cancel.addActionListener(e -> dispose());
+        Shortcuts.annotate(cancel, Shortcuts.CANCEL);
         JButton create = Theme.button("Create", true);
+        create.setToolTipText("Create the collection (Enter / Ctrl+Enter)");
         create.addActionListener(e -> submit());
+        Shortcuts.bind(create, Shortcuts.CREATE_COLLECTION);
 
         JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         right.setOpaque(false);
@@ -68,8 +73,9 @@ final class CreateCollectionDialog extends JDialog {
         addRow("", FieldTypes.STRING);
 
         getRootPane().setDefaultButton(create);
-        getRootPane().registerKeyboardAction(e -> dispose(),
+        getRootPane().registerKeyboardAction(e -> cancel.doClick(),
                 KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
+        Theme.installFocusRings(getContentPane());
         pack();
         setLocationRelativeTo(owner);
     }
@@ -154,6 +160,7 @@ final class CreateCollectionDialog extends JDialog {
             type.setPreferredSize(new Dimension(110, 28));
             JButton remove = Theme.button("✕");
             remove.setToolTipText("Remove field");
+            Shortcuts.bindFocused(remove, "DELETE", "Delete", "Remove field");
             remove.addActionListener(e -> removeRow(this));
 
             JPanel east = new JPanel(new BorderLayout(8, 0));
@@ -170,6 +177,7 @@ final class CreateCollectionDialog extends JDialog {
             east.add(remove, BorderLayout.EAST);
             add(name, BorderLayout.CENTER);
             add(east, BorderLayout.EAST);
+            Theme.installFocusRings(this);
         }
     }
 }

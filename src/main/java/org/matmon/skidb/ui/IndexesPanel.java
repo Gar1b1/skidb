@@ -33,6 +33,7 @@ final class IndexesPanel extends JPanel {
                 frame.createIndex(field);
             }
         });
+        Shortcuts.bind(create, Shortcuts.CREATE_INDEX);
         JPanel createRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         createRow.setOpaque(false);
         createRow.add(Theme.label("Create an index on"));
