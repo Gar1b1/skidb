@@ -1,4 +1,4 @@
-package com.matmon.skidb.api;
+package org.matmon.skidb.api;
 
 /** The kind of data structure behind an index. */
 public enum IndexType {

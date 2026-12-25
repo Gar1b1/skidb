@@ -1,8 +1,8 @@
-package com.matmon.skidb.demo;
+package org.matmon.skidb.demo;
 
-import com.matmon.skidb.api.Condition;
-import com.matmon.skidb.api.IndexType;
-import com.matmon.skidb.api.SkiDBAdapter;
+import org.matmon.skidb.api.Condition;
+import org.matmon.skidb.api.IndexType;
+import org.matmon.skidb.api.SkiDBAdapter;
 
 import java.util.*;
 

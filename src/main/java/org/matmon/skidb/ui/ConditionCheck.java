@@ -1,6 +1,6 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
-import com.matmon.skidb.api.Condition;
+import org.matmon.skidb.api.Condition;
 
 import java.util.List;
 import java.util.Map;

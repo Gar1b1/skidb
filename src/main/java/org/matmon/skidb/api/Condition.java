@@ -1,4 +1,4 @@
-package com.matmon.skidb.api;
+package org.matmon.skidb.api;
 
 /**
  * One query condition on a field, for example {@code age >= 18} or {@code age between 18 and 25}.
