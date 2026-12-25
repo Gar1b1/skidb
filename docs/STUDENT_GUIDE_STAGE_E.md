@@ -37,7 +37,7 @@
 
 ## 2. המחלקות החדשות ב-JAR
 
-שתיהן נמצאות בחבילה `com.matmon.skidb.api`. אלה מחלקות **נתונים** בלבד: את הלוגיקה של השליפה אתם כותבים.
+שתיהן נמצאות בחבילה `org.matmon.skidb.api`. אלה מחלקות **נתונים** בלבד: את הלוגיקה של השליפה אתם כותבים.
 
 ### `IndexType`
 
@@ -82,8 +82,8 @@ public record Condition(String field, Operator operator, Object value, Object to
 החליפו במחלקה שלכם את שלוש המתודות הישנות בחדשות. אפשר להתחיל עם `TODO`:
 
 ```java
-import com.matmon.skidb.api.Condition;
-import com.matmon.skidb.api.IndexType;
+import org.matmon.skidb.api.Condition;
+import org.matmon.skidb.api.IndexType;
 import java.util.Collection;
 
     @Override
@@ -160,7 +160,7 @@ import java.util.Collection;
 | בעיה | פתרון |
 |---|---|
 | ה-Adapter לא מתקמפל: `does not override ... createIndex(String,String,IndexType)` | עדכנו את שלוש המתודות שבסעיף 1. |
-| `cannot find symbol: class Condition` / `IndexType` | הוסיפו `import com.matmon.skidb.api.Condition;` ו-`import com.matmon.skidb.api.IndexType;`. |
+| `cannot find symbol: class Condition` / `IndexType` | הוסיפו `import org.matmon.skidb.api.Condition;` ו-`import org.matmon.skidb.api.IndexType;`. |
 | ב-Indexes: `wrong data structure — a TREE index must be a SortedMap such as TreeMap` | ה-index מסוג TREE ממומש עם `HashMap`. השתמשו ב-`TreeMap`, והחזירו אותו מ-`getIndex`. |
 | `ClassCastException` בשליפת טווח | השוויתם ערכים מטיפוסים שונים, למשל `Integer` מול `String`. בדקו קודם שהטיפוס של `value()` מתאים לטיפוס השדה. |
 | `IllegalArgumentException: fromKey > toKey` | ב-`between` הגבול התחתון גדול מהעליון. במקרה כזה החזירו תוצאה ריקה. |

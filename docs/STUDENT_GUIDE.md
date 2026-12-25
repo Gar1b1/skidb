@@ -72,14 +72,14 @@ my-skidb-project/
 
 ```bash
 mvn install:install-file -Dfile=lib/skidb-ui-1.0.jar -Dsources=lib/skidb-ui-1.0-sources.jar \
-    -DgroupId=com.matmon -DartifactId=skidb-ui -Dversion=1.0 -Dpackaging=jar
+    -DgroupId=org.matmon -DartifactId=skidb-ui -Dversion=1.0 -Dpackaging=jar
 ```
 
 ואז הוסיפו ל-`pom.xml`, בתוך `<dependencies>`:
 
 ```xml
 <dependency>
-    <groupId>com.matmon</groupId>
+    <groupId>org.matmon</groupId>
     <artifactId>skidb-ui</artifactId>
     <version>1.0</version>
 </dependency>
@@ -108,12 +108,12 @@ java -cp lib/skidb-ui-1.0.jar:out Main
 
 ## 3. כתיבת ה-Adapter
 
-צרו מחלקה שמממשת את `com.matmon.skidb.api.SkiDBAdapter`. כל מתודה צריכה **לקרוא לקוד ה-DBMS שלכם**. אל תכתבו את הלוגיקה של מסד הנתונים בתוך ה-Adapter עצמו.
+צרו מחלקה שמממשת את `org.matmon.skidb.api.SkiDBAdapter`. כל מתודה צריכה **לקרוא לקוד ה-DBMS שלכם**. אל תכתבו את הלוגיקה של מסד הנתונים בתוך ה-Adapter עצמו.
 
 העתיקו את התבנית הזאת והשלימו כל `TODO`:
 
 ```java
-import com.matmon.skidb.api.SkiDBAdapter;
+import org.matmon.skidb.api.SkiDBAdapter;
 
 import java.util.List;
 import java.util.Map;
@@ -209,7 +209,7 @@ throw new IllegalArgumentException("Field \"age\" is not in the schema");
 ## 4. הפעלת ה-UI מתוך `main`
 
 ```java
-import com.matmon.skidb.ui.SkiDBUI;
+import org.matmon.skidb.ui.SkiDBUI;
 
 public class Main {
     public static void main(String[] args) {
@@ -263,7 +263,7 @@ public class Main {
 | בעיה | פתרון |
 |---|---|
 | `UnsupportedClassVersionError ... class file version 65.0` | גרסת ה-Java שלכם ישנה מ-21. התקינו JDK 21 ובחרו בו בסביבת הפיתוח (Project Structure → SDK). |
-| `package com.matmon.skidb.api does not exist` / `ClassNotFoundException` | ה-JAR לא נמצא ב-classpath. חזרו על שלב 2. |
+| `package org.matmon.skidb.api does not exist` / `ClassNotFoundException` | ה-JAR לא נמצא ב-classpath. חזרו על שלב 2. |
 | כפתור מציג `UnsupportedOperationException: TODO ...` | עוד לא מימשתם את המתודה הזאת ב-Adapter. |
 | כפתור מציג `NullPointerException` | יש באג בקוד שלכם. השגיאה מציגה את הקובץ והשורה שבהם הוא קרה. |
 | ה-UI מציג `the adapter returned null` | מתודה החזירה `null`. החזירו רשימה/מפה ריקה, או זרקו חריגה. |

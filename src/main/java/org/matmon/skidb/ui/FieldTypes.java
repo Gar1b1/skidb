@@ -1,4 +1,4 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
