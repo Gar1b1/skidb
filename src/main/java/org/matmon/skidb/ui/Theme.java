@@ -6,6 +6,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.plaf.ColorUIResource;
 import javax.swing.plaf.metal.MetalLookAndFeel;
 import java.awt.*;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 
 /** Colors, fonts and small factory helpers for the dark "Matmon" look. */
 final class Theme {
@@ -28,6 +30,8 @@ final class Theme {
     static final Font TITLE = BASE.deriveFont(Font.BOLD, 24f);
     static final Font BRAND = BASE.deriveFont(Font.BOLD | Font.ITALIC, 20f);
     static final Font MONO = new Font(Font.MONOSPACED, Font.PLAIN, 12);
+
+    private static final String FOCUS_RING = "skidb.focusRing";
 
     private Theme() {
     }
@@ -79,6 +83,7 @@ final class Theme {
         put("SplitPaneDivider.draggingColor", ACCENT);
         put("ToolTip.background", FIELD);
         put("ToolTip.foreground", TEXT);
+        put("Button.focus", ACCENT);
         put("ScrollBar.background", BG);
         put("ScrollBar.thumb", BORDER);
         put("ScrollBar.track", BG);
@@ -120,7 +125,83 @@ final class Theme {
             Color base = primary ? ACCENT : FIELD;
             b.setBackground(!b.isEnabled() ? PANEL : m.isPressed() ? base.darker() : m.isRollover() ? base.brighter() : base);
         });
+        installFocusRing(b);
         return b;
+    }
+
+    static Border focusBorder(Border base) {
+        if (base instanceof FocusBorder) {
+            return base;
+        }
+        return new FocusBorder(base == null ? new EmptyBorder(0, 0, 0, 0) : base);
+    }
+
+    /** Wraps a component's border so keyboard focus paints a thick accent outline. */
+    static void installFocusRing(JComponent component) {
+        if (!component.isFocusable() || component instanceof JViewport
+                || Boolean.TRUE.equals(component.getClientProperty(FOCUS_RING))) {
+            return;
+        }
+        component.putClientProperty(FOCUS_RING, Boolean.TRUE);
+        component.setBorder(focusBorder(component.getBorder()));
+        component.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                component.repaint();
+            }
+
+            @Override
+            public void focusLost(FocusEvent e) {
+                component.repaint();
+            }
+        });
+    }
+
+    /** Recursively adds focus rings to every focusable component in a tree. */
+    static void installFocusRings(Component root) {
+        if (root instanceof JComponent component) {
+            installFocusRing(component);
+        }
+        if (root instanceof Container container) {
+            for (Component child : container.getComponents()) {
+                installFocusRings(child);
+            }
+        }
+    }
+
+    private static final class FocusBorder implements Border {
+        private final Border base;
+
+        FocusBorder(Border base) {
+            this.base = base;
+        }
+
+        @Override
+        public Insets getBorderInsets(Component c) {
+            return base.getBorderInsets(c);
+        }
+
+        @Override
+        public boolean isBorderOpaque() {
+            return base.isBorderOpaque();
+        }
+
+        @Override
+        public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+            base.paintBorder(c, g, x, y, width, height);
+            if (c.hasFocus()) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                try {
+                    g2.setColor(ACCENT);
+                    g2.fillRect(x, y, width, 2);
+                    g2.fillRect(x, y + height - 2, width, 2);
+                    g2.fillRect(x, y, 2, height);
+                    g2.fillRect(x + width - 2, y, 2, height);
+                } finally {
+                    g2.dispose();
+                }
+            }
+        }
     }
 
     static JLabel label(String text) {
@@ -138,6 +219,7 @@ final class Theme {
     static JTextField field() {
         JTextField f = new JTextField();
         f.setColumns(12);
+        installFocusRing(f);
         return f;
     }
 

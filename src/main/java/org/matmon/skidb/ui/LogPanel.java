@@ -26,6 +26,7 @@ final class LogPanel extends JPanel {
 
         JButton clear = Theme.button("Clear log");
         clear.addActionListener(e -> pane.setText(""));
+        Shortcuts.bind(clear, Shortcuts.CLEAR_LOG);
 
         JPanel top = new JPanel(new BorderLayout());
         top.setOpaque(false);
