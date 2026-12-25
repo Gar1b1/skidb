@@ -11,11 +11,11 @@
 1. דרישות: **Java 21** ומעלה.
 2. הורידו את **[skidb-ui-1.0.jar](dist/skidb-ui-1.0.jar)** מתיקיית [`dist/`](dist/). הוא מכיל רק את ה-UI ואת הממשק `SkiDBAdapter`, בלי קוד פתרון. אפשר להוריד גם את [ה-JAR של קוד המקור](dist/skidb-ui-1.0-sources.jar), שמציג את התיעוד בסביבת הפיתוח.
 3. הוסיפו את ה-JAR כספרייה לפרויקט שלכם.
-4. כתבו מחלקה שמממשת את `com.matmon.skidb.api.SkiDBAdapter` וקוראת לקוד שלכם.
+4. כתבו מחלקה שמממשת את `org.matmon.skidb.api.SkiDBAdapter` וקוראת לקוד שלכם.
 5. הפעילו מתוך `main`:
 
 ```java
-import com.matmon.skidb.ui.SkiDBUI;
+import org.matmon.skidb.ui.SkiDBUI;
 
 public class Main {
     public static void main(String[] args) {
@@ -31,7 +31,7 @@ public class Main {
 בתיקייה `src/test/java/com/matmon/skidb/demo` יש Adapter לדוגמה ו-`DemoLauncher`. הדמו פותח את ה-UI עם מסד נתונים ריק. הקוד הזה נמצא רק ב-test scope ו**לא** נכלל ב-JAR.
 
 ```bash
-mvn test-compile exec:java -Dexec.mainClass=com.matmon.skidb.demo.DemoLauncher -Dexec.classpathScope=test
+mvn test-compile exec:java -Dexec.mainClass=org.matmon.skidb.demo.DemoLauncher -Dexec.classpathScope=test
 ```
 
 או: פתחו את הפרויקט ב-IntelliJ והריצו את `DemoLauncher.main`.
