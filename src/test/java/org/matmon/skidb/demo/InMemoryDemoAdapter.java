@@ -1,6 +1,6 @@
-package com.matmon.skidb.demo;
+package org.matmon.skidb.demo;
 
-import com.matmon.skidb.api.SkiDBAdapter;
+import org.matmon.skidb.api.SkiDBAdapter;
 
 import java.util.*;
 

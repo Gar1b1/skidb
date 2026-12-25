@@ -1,4 +1,4 @@
-package com.matmon.skidb.api;
+package org.matmon.skidb.api;
 
 import java.util.List;
 import java.util.Map;
