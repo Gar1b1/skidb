@@ -1,6 +1,6 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
-import com.matmon.skidb.api.SkiDBAdapter;
+import org.matmon.skidb.api.SkiDBAdapter;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -189,7 +189,7 @@ final class MainFrame extends JFrame {
     /** The first stack frame outside this UI, so students see where their code threw. */
     private static String origin(Throwable t) {
         for (StackTraceElement e : t.getStackTrace()) {
-            if (!e.getClassName().startsWith("com.matmon.skidb.ui.")) {
+            if (!e.getClassName().startsWith("org.matmon.skidb.ui.")) {
                 return "  (at " + e.getClassName() + "." + e.getMethodName() + ":" + e.getLineNumber() + ")";
             }
         }
