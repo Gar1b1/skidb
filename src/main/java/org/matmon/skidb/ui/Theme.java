@@ -6,6 +6,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.plaf.ColorUIResource;
 import javax.swing.plaf.metal.MetalLookAndFeel;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 
@@ -23,6 +24,7 @@ final class Theme {
     static final Color SUCCESS = new Color(0x5FCB7A);
     static final Color ERROR = new Color(0xF0605A);
     static final Color SELECTION = new Color(0x5A3A1A);
+    static final Color FOCUS = new Color(0x5CC8FF);
 
     static final Font BASE = new Font(Font.SANS_SERIF, Font.PLAIN, 13);
     static final Font BOLD = BASE.deriveFont(Font.BOLD);
@@ -83,7 +85,7 @@ final class Theme {
         put("SplitPaneDivider.draggingColor", ACCENT);
         put("ToolTip.background", FIELD);
         put("ToolTip.foreground", TEXT);
-        put("Button.focus", ACCENT);
+        put("Button.focus", FOCUS);
         put("ScrollBar.background", BG);
         put("ScrollBar.thumb", BORDER);
         put("ScrollBar.track", BG);
@@ -136,7 +138,7 @@ final class Theme {
         return new FocusBorder(base == null ? new EmptyBorder(0, 0, 0, 0) : base);
     }
 
-    /** Wraps a component's border so keyboard focus paints a thick accent outline. */
+    /** Wraps a component's border so keyboard focus paints a thick high-contrast outline. */
     static void installFocusRing(JComponent component) {
         if (!component.isFocusable() || component instanceof JViewport
                 || Boolean.TRUE.equals(component.getClientProperty(FOCUS_RING))) {
@@ -192,7 +194,7 @@ final class Theme {
             if (c.hasFocus()) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 try {
-                    g2.setColor(ACCENT);
+                    g2.setColor(FOCUS);
                     g2.fillRect(x, y, width, 2);
                     g2.fillRect(x, y + height - 2, width, 2);
                     g2.fillRect(x, y, 2, height);
@@ -250,6 +252,44 @@ final class Theme {
         JScrollPane sp = new JScrollPane(c);
         sp.getViewport().setBackground(PANEL);
         sp.setBackground(PANEL);
+        installKeyboardScroll(sp);
         return sp;
+    }
+
+    /** Adds Page Up / Page Down / Home / End keyboard scrolling and keeps mouse-wheel scrolling on. */
+    static void installKeyboardScroll(JScrollPane sp) {
+        sp.setWheelScrollingEnabled(true);
+        bindScrollKey(sp, "PAGE_DOWN", () -> scrollByPage(sp, 1));
+        bindScrollKey(sp, "PAGE_UP", () -> scrollByPage(sp, -1));
+        bindScrollKey(sp, "HOME", () -> scrollToEdge(sp, true));
+        bindScrollKey(sp, "END", () -> scrollToEdge(sp, false));
+    }
+
+    private static void bindScrollKey(JScrollPane sp, String stroke, Runnable action) {
+        String key = "skidb.scroll." + stroke;
+        sp.getInputMap(JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT).put(KeyStroke.getKeyStroke(stroke), key);
+        sp.getActionMap().put(key, new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                action.run();
+            }
+        });
+    }
+
+    static void scrollByPage(JScrollPane sp, int direction) {
+        JScrollBar bar = sp.getVerticalScrollBar();
+        int step = bar.getBlockIncrement(direction);
+        if (step <= 0) {
+            step = sp.getViewport().getHeight();
+        }
+        int max = Math.max(bar.getMinimum(), bar.getMaximum() - bar.getVisibleAmount());
+        int value = Math.max(bar.getMinimum(), Math.min(max, bar.getValue() + direction * step));
+        bar.setValue(value);
+    }
+
+    static void scrollToEdge(JScrollPane sp, boolean top) {
+        JScrollBar bar = sp.getVerticalScrollBar();
+        int max = Math.max(bar.getMinimum(), bar.getMaximum() - bar.getVisibleAmount());
+        bar.setValue(top ? bar.getMinimum() : max);
     }
 }

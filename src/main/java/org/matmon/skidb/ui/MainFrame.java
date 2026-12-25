@@ -113,25 +113,45 @@ final class MainFrame extends JFrame {
     }
 
     private void installShortcutsBinding() {
-        getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
-                .put(KeyStroke.getKeyStroke(Shortcuts.FOCUS_SHORTCUTS.stroke()), "focusShortcuts");
-        getRootPane().getActionMap().put("focusShortcuts", new AbstractAction() {
+        InputMap input = getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap actions = getRootPane().getActionMap();
+        input.put(KeyStroke.getKeyStroke(Shortcuts.FOCUS_SHORTCUTS.stroke()), "nextSection");
+        actions.put("nextSection", new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                toggleShortcutsFocus();
+                focusShortcutsSection(1);
+            }
+        });
+        input.put(KeyStroke.getKeyStroke("control shift TAB"), "previousSection");
+        actions.put("previousSection", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                focusShortcutsSection(-1);
+            }
+        });
+        input.put(KeyStroke.getKeyStroke("ESCAPE"), "leaveShortcuts");
+        actions.put("leaveShortcuts", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Component owner = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
+                if (shortcuts.containsFocus(owner) && lastFocus != null && lastFocus.isShowing()) {
+                    lastFocus.requestFocusInWindow();
+                }
             }
         });
     }
 
-    private void toggleShortcutsFocus() {
+    private void focusShortcutsSection(int delta) {
         Component owner = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
         if (shortcuts.containsFocus(owner)) {
-            if (lastFocus != null && lastFocus.isShowing()) {
-                lastFocus.requestFocusInWindow();
-            }
+            shortcuts.focusNextSection(delta);
         } else {
             lastFocus = owner;
-            shortcuts.focusPanel();
+            if (delta > 0) {
+                shortcuts.focusPanel();
+            } else {
+                shortcuts.focusNextSection(-1);
+            }
         }
     }
 

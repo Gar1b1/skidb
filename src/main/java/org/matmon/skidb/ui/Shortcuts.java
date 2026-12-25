@@ -16,7 +16,7 @@ final class Shortcuts {
     static final Entry RECORDS_TAB = new Entry("control 1", "Ctrl+1", "Records tab", "Tabs");
     static final Entry QUERY_TAB = new Entry("control 2", "Ctrl+2", "Query tab", "Tabs");
     static final Entry INDEXES_TAB = new Entry("control 3", "Ctrl+3", "Indexes tab", "Tabs");
-    static final Entry FOCUS_SHORTCUTS = new Entry("control TAB", "Ctrl+Tab", "Focus Shortcuts tab", "Tabs");
+    static final Entry FOCUS_SHORTCUTS = new Entry("control TAB", "Ctrl+Tab", "Move between sections / focus Shortcuts", "Tabs");
 
     static final Entry NEW_COLLECTION = new Entry("alt N", "Alt+N", "New collection", "Collections");
     static final Entry DELETE_COLLECTION = new Entry("alt shift D", "Alt+Shift+D", "Delete collection", "Collections");
@@ -39,6 +39,15 @@ final class Shortcuts {
     static final Entry ADD_FIELD = new Entry("alt F", "Alt+F", "Add field", "New collection dialog");
     static final Entry CREATE_COLLECTION = new Entry("control ENTER", "Ctrl+Enter", "Create collection", "New collection dialog");
     static final Entry CANCEL = new Entry("ESCAPE", "Esc", "Cancel / close", "Dialogs");
+    static final Entry REMOVE_FOCUSED = new Entry("DELETE", "Delete", "Remove focused ✕ button", "Focused controls");
+
+    static final List<Entry> UNIVERSAL = List.of(
+            new Entry("SPACE", "Space", "Enter / activate focused button", "Universal shortcuts"),
+            new Entry("control TAB", "Ctrl+Tab", "Move between sections (Shift reverses)", "Universal shortcuts"),
+            new Entry("TAB", "Tab / Shift+Tab", "Move within current section", "Universal shortcuts"),
+            new Entry("PAGE_DOWN", "PgUp / PgDn", "Keyboard scroll focused area", "Universal shortcuts"),
+            new Entry("HOME", "Home / End", "Jump to top / bottom of scroll area", "Universal shortcuts"),
+            new Entry("", "Mouse wheel", "Scroll without keyboard", "Universal shortcuts"));
 
     static final List<Entry> ALL = List.of(
             PRINT, REFRESH,
@@ -49,7 +58,7 @@ final class Shortcuts {
             ADD_CONDITION, RUN_QUERY,
             CREATE_INDEX,
             CLEAR_LOG,
-            ADD_FIELD, CREATE_COLLECTION, CANCEL);
+            ADD_FIELD, CREATE_COLLECTION, CANCEL, REMOVE_FOCUSED);
 
     private Shortcuts() {
     }
