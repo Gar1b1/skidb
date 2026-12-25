@@ -1,4 +1,4 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -33,6 +33,7 @@ final class RecordTable extends JScrollPane {
         setViewportView(table);
         getViewport().setBackground(Theme.PANEL);
         setBackground(Theme.PANEL);
+        Theme.installKeyboardScroll(this);
 
         table.setRowHeight(26);
         table.setShowGrid(true);

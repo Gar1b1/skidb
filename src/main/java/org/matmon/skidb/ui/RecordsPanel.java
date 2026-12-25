@@ -1,6 +1,6 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
-import com.matmon.skidb.api.IndexType;
+import org.matmon.skidb.api.IndexType;
 
 import javax.swing.*;
 import java.awt.*;
@@ -26,6 +26,7 @@ final class RecordsPanel extends JPanel {
         title.setForeground(Theme.ACCENT);
         generate.setToolTipText("Add many random records, to measure query speed with and without an index");
         generate.addActionListener(e -> frame.generateRecords());
+        Shortcuts.bind(generate, Shortcuts.GENERATE);
 
         JPanel east = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
         east.setOpaque(false);
