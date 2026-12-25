@@ -150,8 +150,9 @@ final class IndexesPanel extends JPanel {
         }
         JTable table = new JTable(model);
         table.setRowHeight(24);
-        table.setFocusable(false);
+        table.setFocusable(true);
         table.setRowSelectionAllowed(false);
+        Theme.installFocusRing(table);
         table.getTableHeader().setReorderingAllowed(false);
         table.getTableHeader().setFont(Theme.BOLD);
         table.getColumnModel().getColumn(0).setPreferredWidth(160);
@@ -168,6 +169,7 @@ final class IndexesPanel extends JPanel {
 
         // show up to 12 rows, scroll the rest
         JScrollPane scroll = Theme.scroll(table);
+        Theme.installKeyboardScroll(table, scroll);
         int header = table.getTableHeader().getPreferredSize().height;
         scroll.setPreferredSize(new Dimension(100, header + Math.max(1, Math.min(check.rows.size(), 12)) * table.getRowHeight() + 4));
         return scroll;

@@ -265,10 +265,29 @@ final class Theme {
         bindScrollKey(sp, "END", () -> scrollToEdge(sp, false));
     }
 
+    /** Binds keyboard scrolling directly on a focusable view such as a JTable inside a scroll pane. */
+    static void installKeyboardScroll(JComponent target, JScrollPane sp) {
+        bindFocusedScrollKey(target, "PAGE_DOWN", () -> scrollByPage(sp, 1));
+        bindFocusedScrollKey(target, "PAGE_UP", () -> scrollByPage(sp, -1));
+        bindFocusedScrollKey(target, "HOME", () -> scrollToEdge(sp, true));
+        bindFocusedScrollKey(target, "END", () -> scrollToEdge(sp, false));
+    }
+
     private static void bindScrollKey(JScrollPane sp, String stroke, Runnable action) {
         String key = "skidb.scroll." + stroke;
         sp.getInputMap(JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT).put(KeyStroke.getKeyStroke(stroke), key);
         sp.getActionMap().put(key, new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                action.run();
+            }
+        });
+    }
+
+    private static void bindFocusedScrollKey(JComponent target, String stroke, Runnable action) {
+        String key = "skidb.scroll." + stroke;
+        target.getInputMap(JComponent.WHEN_FOCUSED).put(KeyStroke.getKeyStroke(stroke), key);
+        target.getActionMap().put(key, new AbstractAction() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 action.run();
