@@ -16,6 +16,7 @@ final class Shortcuts {
     static final Entry RECORDS_TAB = new Entry("control 1", "Ctrl+1", "Records tab", "Tabs");
     static final Entry QUERY_TAB = new Entry("control 2", "Ctrl+2", "Query tab", "Tabs");
     static final Entry INDEXES_TAB = new Entry("control 3", "Ctrl+3", "Indexes tab", "Tabs");
+    static final Entry PARTITIONS_TAB = new Entry("control 4", "Ctrl+4", "Partitions tab", "Tabs");
     static final Entry FOCUS_SHORTCUTS = new Entry("control TAB", "Ctrl+Tab", "Move between sections / focus Shortcuts", "Tabs");
 
     static final Entry NEW_COLLECTION = new Entry("alt N", "Alt+N", "New collection", "Collections");
@@ -51,7 +52,7 @@ final class Shortcuts {
 
     static final List<Entry> ALL = List.of(
             PRINT, REFRESH,
-            RECORDS_TAB, QUERY_TAB, INDEXES_TAB, FOCUS_SHORTCUTS,
+            RECORDS_TAB, QUERY_TAB, INDEXES_TAB, PARTITIONS_TAB, FOCUS_SHORTCUTS,
             NEW_COLLECTION, DELETE_COLLECTION,
             GENERATE,
             ADD_RECORD, GET_RECORD, UPDATE_RECORD, DELETE_RECORD, CLEAR_FORM, ADD_EXTRA,
