@@ -1,6 +1,6 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
-import com.matmon.skidb.api.SkiDBAdapter;
+import org.matmon.skidb.api.SkiDBAdapter;
 
 import javax.swing.*;
 import java.util.Objects;

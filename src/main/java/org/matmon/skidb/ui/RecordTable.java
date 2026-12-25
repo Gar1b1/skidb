@@ -1,4 +1,4 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;

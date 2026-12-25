@@ -1,6 +1,6 @@
-package com.matmon.skidb.ui;
+package org.matmon.skidb.ui;
 
-import com.matmon.skidb.api.IndexType;
+import org.matmon.skidb.api.IndexType;
 
 import javax.swing.*;
 import java.awt.*;
